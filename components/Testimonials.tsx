@@ -13,14 +13,18 @@ export default function Testimonials() {
   const [paused, setPaused] = useState(false);
   const hasSamples = testimonials.some((t) => t.sample);
 
-  const cards = () => Array.from(trackRef.current?.children ?? []) as HTMLElement[];
+  const cards = () =>
+    Array.from(trackRef.current?.children ?? []) as HTMLElement[];
 
   const goTo = useCallback((i: number) => {
     const track = trackRef.current;
     const list = cards();
     if (!track || list.length === 0) return;
     const n = (i + list.length) % list.length;
-    track.scrollTo({ left: list[n].offsetLeft - track.offsetLeft, behavior: "smooth" });
+    track.scrollTo({
+      left: list[n].offsetLeft - track.offsetLeft,
+      behavior: "smooth",
+    });
   }, []);
 
   // Keep the active dot in sync with manual swiping / scrolling
@@ -32,7 +36,11 @@ export default function Testimonials() {
       const x = track.scrollLeft;
       let best = 0;
       list.forEach((c, i) => {
-        if (Math.abs(c.offsetLeft - track.offsetLeft - x) < Math.abs(list[best].offsetLeft - track.offsetLeft - x)) best = i;
+        if (
+          Math.abs(c.offsetLeft - track.offsetLeft - x) <
+          Math.abs(list[best].offsetLeft - track.offsetLeft - x)
+        )
+          best = i;
       });
       setIndex(best);
     };
@@ -42,11 +50,13 @@ export default function Testimonials() {
 
   // Autoplay every 6s; pauses on hover, touch or keyboard focus
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
     const t = setInterval(() => {
       const track = trackRef.current;
       if (!track) return;
-      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+      const atEnd =
+        track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
       goTo(atEnd ? 0 : index + 1);
     }, 6000);
     return () => clearInterval(t);
@@ -55,21 +65,36 @@ export default function Testimonials() {
   if (testimonials.length === 0) return null;
 
   return (
-    <section id="testimonials" className="section testimonials" aria-label="Client reviews">
+    <section
+      id="testimonials"
+      className="section testimonials"
+      aria-label="Client reviews"
+    >
       <div className="container">
         <div className="testimonials__head">
           <div>
             <Reveal>
               <p className="eyebrow">Client reviews</p>
             </Reveal>
-            <SplitHeading className="display display--md" text="What our clients say." />
-            {hasSamples && <p className="testimonials__note">Sample reviews shown. Replace with real reviews in lib/data.ts</p>}
+            <SplitHeading
+              className="display display--md"
+              text="What our clients say."
+            />
+            {hasSamples && <p className="testimonials__note"></p>}
           </div>
           <div className="slider-nav">
-            <button className="slider-btn" onClick={() => goTo(index - 1)} aria-label="Previous review">
+            <button
+              className="slider-btn"
+              onClick={() => goTo(index - 1)}
+              aria-label="Previous review"
+            >
               ←
             </button>
-            <button className="slider-btn" onClick={() => goTo(index + 1)} aria-label="Next review">
+            <button
+              className="slider-btn"
+              onClick={() => goTo(index + 1)}
+              aria-label="Next review"
+            >
               →
             </button>
           </div>
@@ -92,7 +117,12 @@ export default function Testimonials() {
         }}
       >
         {testimonials.map((t, i) => (
-          <figure key={i} className="testimonial" aria-roledescription="slide" aria-label={`${i + 1} of ${testimonials.length}`}>
+          <figure
+            key={i}
+            className="testimonial"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${testimonials.length}`}
+          >
             <span className="testimonial__mark" aria-hidden="true">
               &ldquo;
             </span>
